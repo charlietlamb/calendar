@@ -82,9 +82,10 @@ export default function CalendarEvent({
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
-        <motion.div
+        <motion.button
+          type="button"
           className={cn(
-            `px-3 py-1.5 rounded-md truncate cursor-pointer transition-all duration-300 bg-${event.color}-500/10 hover:bg-${event.color}-500/20 border border-${event.color}-500`,
+            `px-3 py-1.5 rounded-md truncate cursor-pointer transition-all duration-300 bg-${event.color}-500/10 hover:bg-${event.color}-500/20 border border-${event.color}-500 text-left`,
             !month && 'absolute',
             className
           )}
@@ -94,6 +95,15 @@ export default function CalendarEvent({
             setSelectedEvent(event)
             setManageEventDialogOpen(true)
           }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              e.stopPropagation()
+              setSelectedEvent(event)
+              setManageEventDialogOpen(true)
+            }
+          }}
+          aria-label={`Event: ${event.title}, ${format(event.start, 'MMMM d, yyyy')} from ${format(event.start, 'h:mm a')} to ${format(event.end, 'h:mm a')}`}
           initial={{
             opacity: 0,
             y: -3,
@@ -144,7 +154,7 @@ export default function CalendarEvent({
               </span>
             </p>
           </motion.div>
-        </motion.div>
+        </motion.button>
       </AnimatePresence>
     </MotionConfig>
   )

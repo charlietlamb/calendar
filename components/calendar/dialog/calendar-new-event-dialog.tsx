@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -54,6 +55,18 @@ export default function CalendarNewEventDialog() {
       color: 'blue',
     },
   })
+
+  // Reset form when dialog opens with current date
+  React.useEffect(() => {
+    if (newEventDialogOpen) {
+      form.reset({
+        title: '',
+        start: format(date, "yyyy-MM-dd'T'HH:mm"),
+        end: format(date, "yyyy-MM-dd'T'HH:mm"),
+        color: 'blue',
+      })
+    }
+  }, [newEventDialogOpen, date, form])
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const newEvent = {
